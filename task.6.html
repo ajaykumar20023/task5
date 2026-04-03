@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+<body>
+    
+    body {
+      background-color: #f2f2f2;
+      font-family: Arial;
+      text-align: center;
+    }
+
+    .container {
+      width: 400px;
+      margin: 80px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+    }
+
+    .buttons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    button {
+      padding: 8px 15px;
+      border: none;
+      background-color: black;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Slider</h2>
+
+    <img id="sliderImage" src="https://picsum.photos/id/1015/400/250">
+
+    <div class="buttons">
+      <button onclick="prevImage()">Prev</button>
+      <p id="count">Image 1 of 4</p>
+      <button onclick="nextImage()">Next</button>
+    </div>
+  </div>
+
+  <script>
+    let images = [
+      "https://picsum.photos/id/1015/400/250",
+      "https://picsum.photos/id/1016/400/250",
+      "https://picsum.photos/id/1018/400/250",
+      "https://picsum.photos/id/1020/400/250"
+    ];
+
+    let index = 0;
+
+    function showImage() {
+      document.getElementById("sliderImage").src = images[index];
+      document.getElementById("count").textContent = "Image " + (index + 1) + " of " + images.length;
+    }
+
+    function nextImage() {
+      index++;
+      if (index >= images.length) {
+        index = 0;
+      }
+      showImage();
+    }
+
+    function prevImage() {
+      index--;
+      if (index < 0) {
+        index = images.length - 1;
+      }
+      showImage();
+    }
+  </script>
+
+
+</body>
+</html>
